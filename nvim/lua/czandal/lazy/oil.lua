@@ -29,6 +29,19 @@ return {
             ["g\\"] = "actions.toggle_trash",
         },
     },
+    config = function(_, opts)
+        require('oil').setup(opts)
+        -- Workaround: open_preview's async callback can run after the preview
+        -- buffer (bufhidden=wipe) was wiped -> "Invalid buffer id" in is_oil_bufnr.
+        local util = require('oil.util')
+        local is_oil_bufnr = util.is_oil_bufnr
+        util.is_oil_bufnr = function(bufnr)
+            if not vim.api.nvim_buf_is_valid(bufnr) then
+                return false
+            end
+            return is_oil_bufnr(bufnr)
+        end
+    end,
     --- Comment out if you need to download new spellfile
     --- cmd = "Oil",
     -- Optional dependencies
