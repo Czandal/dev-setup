@@ -54,7 +54,7 @@ Paranoid and clean by default: installs no tools, never auto-installs, and loads
 repo (`mise.toml`, `.env`, `.nvmrc`, ...) until you `mise trust` it, again after every change.
 To get my toolchain:
 ```
-mise use -g node@24.3.0 python@3.13.1 go@1.24.2 zig@0.17.1 zls@0.17.0 lua@5.1.5
+mise use -g node@24.3.0 python@3.13.1 go@1.26.8 zig@0.17.1 zls@0.17.0 lua@5.1.5
 ```
 (same as `./setup mise --tools`). Per project: `mise use node@18 && mise trust`.
 
