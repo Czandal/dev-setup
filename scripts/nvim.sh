@@ -36,6 +36,28 @@ else
     say "needs node: ./setup mise --tools, then rerun"
 fi
 
+step "mermaid (diagrams in :MdPdf, pinned and checksummed)"
+MERMAID_VER=12.4.1
+MERMAID_SUM=9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820
+MERMAID_FILE="${XDG_DATA_HOME:-$HOME/.local/share}/md-to-pdf/mermaid.min.js"
+mermaid() {
+    local tmp
+    if [ -f "$MERMAID_FILE" ] && [ "$(sha256sum "$MERMAID_FILE" | cut -d' ' -f1)" = "$MERMAID_SUM" ]; then
+        say "already installed: mermaid $MERMAID_VER"
+        return 0
+    fi
+    confirm "Download mermaid $MERMAID_VER to $MERMAID_FILE?" || return 0
+    printf ' +  download mermaid %s to %s\n' "$MERMAID_VER" "$MERMAID_FILE"
+    [ "$DRY_RUN" = 1 ] && return 0
+    tmp="$(mktemp)"
+    curl -fsSL -o "$tmp" "https://cdn.jsdelivr.net/npm/mermaid@$MERMAID_VER/dist/mermaid.min.js" \
+        || { rm -f "$tmp"; warn "download failed"; return 1; }
+    [ "$(sha256sum "$tmp" | cut -d' ' -f1)" = "$MERMAID_SUM" ] \
+        || { rm -f "$tmp"; warn "checksum mismatch, not installed"; return 1; }
+    mkdir -p "$(dirname "$MERMAID_FILE")" && mv "$tmp" "$MERMAID_FILE"
+}
+mermaid || true
+
 step "Plugins"
 # LSP servers and codelldb are installed by Mason on first start
 if have nvim && confirm "Install plugins at the versions from lazy-lock.json?"; then

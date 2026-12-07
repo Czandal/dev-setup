@@ -7,6 +7,7 @@
 const path = require("path");
 
 module.exports = {
+    script: require("./mermaid.js"),
     stylesheet: [path.join(__dirname, "style.css")],
     highlight_style: "github",
     pdf_options: {

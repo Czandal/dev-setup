@@ -4,6 +4,7 @@
 --   :MdBook      PDF laid out as a book (A5, serif, chapters, page numbers),
 --                opened in the default browser
 --   :MdPreview   toggle: open the PDF and re-render it on every save (:MdPreview book)
+-- ```mermaid fences are drawn as diagrams (mermaid.js, downloaded by ./setup nvim).
 -- Styling lives in nvim/md-to-pdf/ (config.js + style.css, book.js + book.css); front-matter in a
 -- document overrides it. Install: ./setup nvim
 local M = {}

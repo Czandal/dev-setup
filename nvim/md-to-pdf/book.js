@@ -36,7 +36,7 @@ for (const p of document.querySelectorAll("p")) {
 module.exports = {
     stylesheet: [path.join(__dirname, "book.css")],
     body_class: ["book"],
-    script: [{ content: dialogues }, { content: attributions }],
+    script: [...require("./mermaid.js"), { content: dialogues }, { content: attributions }],
     pdf_options: {
         format: "A5",
         margin: "20mm 18mm 22mm",

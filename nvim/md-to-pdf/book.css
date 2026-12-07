@@ -100,3 +100,6 @@ th, td { padding: 0.25em 0.8em; border-bottom: 0.5pt solid #999; }
 th { font-weight: normal; font-variant: small-caps; }
 
 .page-break { break-after: page; }
+
+.mermaid { text-align: center; break-inside: avoid; margin: 0 0 0.9em; }
+.mermaid svg { max-width: 100%; height: auto; }

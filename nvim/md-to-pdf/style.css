@@ -73,3 +73,6 @@ tr { break-inside: avoid; }
 
 /* force a new page from markdown: <div class="page-break"></div> */
 .page-break { break-after: page; }
+
+.mermaid { text-align: center; break-inside: avoid; margin: 0 0 0.9em; }
+.mermaid svg { max-width: 100%; height: auto; }
