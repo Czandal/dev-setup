@@ -38,7 +38,8 @@ Much more sensible would be copying of `remap.lua` only
 ```
 ./setup llm
 ```
-Installs ollama, creates `korektor-pl` (correction plugin for Polish, `<leader>b` on a selection)
+Installs ollama, creates `korektor-pl` (correction plugin for Polish) and `redaktor-pl` (stylistic
+feedback on Polish prose for book writers), both under `<leader>b` on a selection,
 and installs llama-server. Before running neovim if you'd like some autocompletions start it
 (tweak accordingly to the power of your machine):
 ```sh

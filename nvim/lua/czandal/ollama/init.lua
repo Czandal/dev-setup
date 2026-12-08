@@ -86,7 +86,11 @@ function handlers.replace(_, buf, r1, c1, _, content, r2, c2)
 end
 
 function handlers.float(skill, _, _, _, _, content)
-    review.show_text(skill.label or skill.name, vim.split(content, "\n", { plain = true }))
+    local w = review.show_text(skill.label or skill.name, vim.split(vim.trim(content), "\n", { plain = true }))
+    if skill.filetype then
+        vim.bo[api.nvim_win_get_buf(w)].filetype = skill.filetype
+        vim.wo[w].conceallevel = 2
+    end
 end
 
 function M.run(skill, sel)
