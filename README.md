@@ -74,6 +74,13 @@ of a GIT contributor you are (`git-who -l`)
 ```
 App missing in the launcher? `scripts/desktop-entry.sh <exec> <name> [comment] [icon]`
 
+`./setup tools` installs the AWS CLI. Recreate the local `soko*` profiles in
+`~/.aws/config` with:
+```
+./setup aws
+```
+That writes profile config only. It does not create or copy access keys.
+
 4. Pulsar: `npm install pulsar-client` ships its own binaries now. If you still need the C++ client,
 it lives [here](https://downloads.apache.org/pulsar/) under `pulsar-client-cpp-*` (use `debtap` or `dpkg`).
 
